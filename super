@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Supermercado Morumbi — Apresentação</title>
+  <style>
+    /* Reset básico */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%;}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:#000;color:#fff;overflow:hidden}
+
+    /* Contêiner principal */
+    .slides{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+    /* Cada slide ocupa tela inteira e fica empilhado */
+    .slide{
+      position:absolute;inset:0;background-size:1% auto; background-position:center center; background-repeat:no-repeat; background-color:#000; background-position:center;background-position:center center;
+      display:flex;align-items:center;justify-content:center;
+      will-change:transform,opacity;
+      /* animação de zoom (lupa/infinito) */
+      animation:zoom 18s ease-in-out infinite;
+      /* transição de crossfade - a opacidade será controlada por keyframes do slideshow */
+      opacity:0;
+    }
+
+    /* Texto do logo */
+    .logo{
+      position:fixed;left:24px;top:24px;z-index:40;
+      background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);
+      padding:12px 18px;border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+      font-weight:800;letter-spacing:1px;font-size:20px;
+      color:#fff;display:flex;align-items:center;gap:12px
+    }
+    .logo .mark{width:44px;height:44px;border-radius:8px;display:inline-grid;place-items:center;background:linear-gradient(135deg,#0ea5a4,#7c3aed);font-weight:900}
+
+    /* Subtle bottom center caption area (optional) */
+    .caption{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:40;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,0.28);font-size:14px}
+
+    /* Slideshow crossfade timing: 4 slides = 72s total so each visible 18s (matching zoom duration)
+       We'll use keyframes that make each slide visible in sequence. */
+
+    /* slide 1 visible during 0% - 25% of cycle */
+    .slide.s1{animation-name:zoom,fade1;animation-duration:10s,40s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;}
+    .slide.s2{animation-name:zoom,fade2;animation-duration:10s,40s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;}
+    .slide.s3{animation-name:zoom,fade3;animation-duration:10s,40s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;}
+    .slide.s4{animation-name:zoom,fade4;animation-duration:10s,40s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;}
+
+    /* Zoom keyframes (lupa infinito) - suave vai-e-vem */
+    /* zoom animation removida */
+      50%{ translateZ(0)}
+      100%{ translateZ(0)}
+    }
+
+    /* Fade keyframes: each keeps opacity 1 for its window and 0 otherwise, with short crossfade ramps */
+    @keyframes fade1{ 0%{opacity:1} 22%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+22%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+    @keyframes fade2{ 0%{opacity:0} 25%{opacity:1} 47%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+25%{opacity:1} 47%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes fade3{ 0%{opacity:0} 50%{opacity:1} 72%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+50%{opacity:1} 72%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes fade4{ 0%{opacity:0} 75%{opacity:1} 97%{opacity:1} 100%{opacity:0} }
+75%{opacity:1} 97%{opacity:1} 100%{opacity:0} }
+
+    /* Make sure logo and captions are visible on top */
+    .logo,.caption{pointer-events:none}
+
+    /* Small helpers so it still looks okay on small screens */
+    @media (max-width:520px){.logo{font-size:16px;padding:8px 12px}.logo .mark{width:36px;height:36px;font-size:13px}}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="slides">
+      <!-- Substitua os caminhos abaixo por imagens reais (png/jpg/webp) com resolução grande -->
+      <div class="slide s1" style="background-image:url('data:image/webp;base64,UklGRoQAAABXRUJQVlA4WAoAAAAgAAAAJwAAJwAAQUxQSHkAAAABc2VydmVyCg==')" aria-hidden="false"></div>
+      <div class="slide s2" style="background-image:url('https://images.unsplash.com/photo-1603048297172-c725c5f6d370?auto=format&fit=crop&w=1200&q=80')" aria-hidden="false"></div>
+      <div class="slide s3" style="background-image:url('https://images.unsplash.com/photo-1589927986089-35812388d1f4?auto=format&fit=crop&w=1200&q=80')" aria-hidden="false"></div>
+      <div class="slide s4" style="background-image:url('https://images.unsplash.com/photo-1594041680534-e8c8c7e2033b?auto=format&fit=crop&w=1200&q=80')" aria-hidden="false"></div>
+    </div>
+
+    <div class="logo" aria-hidden="true">
+      <div class="mark">SM</div>
+      <div class="text">Supermercado Morumbi</div>
+    </div>
+
+    <div class="caption">4 imagens em loop com efeito lupa (zoom infinito)</div>
+  </div>
+
+  <script>
+    // Pequeno script para trocar imagens automaticamente se quiser carregar programaticamente
+    // Também adiciona suporte a tocar/pausar com clique na tela
+
+    const slides = document.querySelectorAll('.slide');
+    let playing = true;
+
+    // Toque ou clique para pausar / tocar
+    document.addEventListener('click', () => {
+      playing = !playing;
+      slides.forEach(s=> s.style.animationPlayState = playing ? 'running' : 'paused');
+      document.querySelector('.caption').textContent = playing ? 'Em reprodução — clique para pausar' : 'Pausado — clique para voltar';
+    });
+
+    // Dica: se quiser usar imagens remotas enquanto desenvolve, remova 'images/' prefixo ou coloque URLs diretos
+  </script>
+</body>
+</html>
